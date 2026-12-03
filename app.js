@@ -193,7 +193,7 @@ async function render() {
 async function checkServer() {
   try {
     const s = await api("/sync");
-    $("#status").textContent = !s.drive ? "Çevrimiçi · Drive bağlı değil"
+    $("#status").textContent = !s.drive ? (window.localApi ? "Drive'a bağlanmak için dokun" : "Çevrimiçi · Drive bağlı değil")
       : s.state === "hata" ? `Senkron: ${s.error || "hata"}`
       : s.state === "çalışıyor" ? "Senkronize ediliyor…"
       : `Senkron: ${s.last ? fmt(s.last) : "-"}${s.pending ? ` · ${s.pending} bekliyor` : ""}`;
