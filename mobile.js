@@ -347,6 +347,7 @@ async function syncNow(interactive = false) {
     const pulled = await pull();
     status.result = { pulled, pushed: await push() };
     status.state = "tamam"; status.last = new Date().toISOString();
+    if (pulled && window.render) render(); // gelen veriler ekranda görünsün
   } catch (e) {
     status.state = "hata"; status.error = e.message;
   } finally { running = false; }
